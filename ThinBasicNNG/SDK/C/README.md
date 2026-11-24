@@ -1,5 +1,11 @@
 # ThinBasic SDK module  
 
+C-language ThinBasic module that loads **nng.dll** at runtime and exposes a small
+set of NNG (nanomsg-next-gen) keywords. This complements the native `#INCLUDE` API in `ThinBasicNNG\Core\`.
+
+![C](https://img.shields.io/badge/language-c-blue.svg)
+![Status](https://img.shields.io/badge/Status-Experimental-orange)
+
 Builds `thinBasic_NNG.dll` for `USES "NNG"`.
 
 - **Pelles C (x86):** `build_pelles.bat`

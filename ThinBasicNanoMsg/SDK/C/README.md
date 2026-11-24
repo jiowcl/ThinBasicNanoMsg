@@ -1,5 +1,11 @@
 # ThinBasic SDK module  
 
+C-language ThinBasic module that loads **nanomsg.dll** at runtime and exposes a small
+set of Nanomsg keywords. This complements the native `#INCLUDE` API in `ThinBasicNanoMsg\Core\`.
+
+![C](https://img.shields.io/badge/language-c-blue.svg)
+![Status](https://img.shields.io/badge/Status-Experimental-orange)
+
 Builds `thinBasic_NanoMsg.dll` for `USES "NanoMsg"`.
 
 - **Pelles C (x86):** `build_pelles.bat`
