@@ -14,6 +14,7 @@ typedef int (__cdecl *nng_rep0_open_fn)(unsigned *sock);
 typedef int (__cdecl *nng_req0_open_fn)(unsigned *sock);
 typedef int (__cdecl *nng_pub0_open_fn)(unsigned *sock);
 typedef int (__cdecl *nng_sub0_open_fn)(unsigned *sock);
+typedef int (__cdecl *nng_pair1_open_fn)(unsigned *sock);
 typedef int (__cdecl *nng_listen_fn)(unsigned sock, const char *addr, void *listener, int flags);
 typedef int (__cdecl *nng_dial_fn)(unsigned sock, const char *addr, void *dialer, int flags);
 typedef int (__cdecl *nng_send_fn)(unsigned sock, const void *buf, size_t len, int flags);
@@ -34,6 +35,7 @@ typedef struct nng_api_table {
     nng_req0_open_fn req0_open;
     nng_pub0_open_fn pub0_open;
     nng_sub0_open_fn sub0_open;
+    nng_pair1_open_fn pair1_open;
     nng_listen_fn listen;
     nng_dial_fn dial;
     nng_send_fn send;
@@ -68,6 +70,7 @@ static int nng_bind_symbols(void)
     g_nng.req0_open = (nng_req0_open_fn)nng_resolve("nng_req0_open");
     g_nng.pub0_open = (nng_pub0_open_fn)nng_resolve("nng_pub0_open");
     g_nng.sub0_open = (nng_sub0_open_fn)nng_resolve("nng_sub0_open");
+    g_nng.pair1_open = (nng_pair1_open_fn)nng_resolve("nng_pair1_open");
     g_nng.listen = (nng_listen_fn)nng_resolve("nng_listen");
     g_nng.dial = (nng_dial_fn)nng_resolve("nng_dial");
     g_nng.send = (nng_send_fn)nng_resolve("nng_send");
@@ -180,6 +183,13 @@ int nng_api_pub0_open(unsigned *sock) {
  */
 int nng_api_sub0_open(unsigned *sock) { 
     return g_nng.loaded ? g_nng.sub0_open(sock) : -1; 
+}
+
+/**
+ * @brief Open a PAIR1 socket.
+ */
+int nng_api_pair1_open(unsigned *sock) {
+    return (g_nng.loaded && g_nng.pair1_open) ? g_nng.pair1_open(sock) : -1;
 }
 
 /**

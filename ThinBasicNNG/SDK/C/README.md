@@ -22,8 +22,9 @@ Examples (`examples\`, copy `bin\thinBasic_NNG.dll` to `C:\thinBasic\Lib\`):
 | `NngSdkSmoke.tbasic` | Load + `NngRep0Open` |
 | `NngSdkReqRepServer.tbasic` / `NngSdkReqRepClient.tbasic` | REQ/REP on port 1700 |
 | `NngSdkPubServer.tbasic` / `NngSdkSubClient.tbasic` | PUB/SUB + `NngSubscribe` |
+| `NngSdkPairInproc.tbasic` | PAIR1 inproc ping-pong (single process) |
 
-SDK keywords (layer 2+): `NngRecvStr`, `NngPub0Open`, `NngSub0Open`, `NngSubscribe`, `NngLastErr`, `%NNG_ETIMEDOUT`.
+SDK keywords: `NngRecvStr`, `NngPub0Open`, `NngSub0Open`, `NngSubscribe`, `NngPair1Open`, `NngLastErr`, `%NNG_ETIMEDOUT`.
 
 See repository root [README.md](../../../README.md).  
 

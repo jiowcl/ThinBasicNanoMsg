@@ -164,6 +164,22 @@ LONG __cdecl Exec_NngSub0Subscribe(void)
 }
 
 /**
+ * @brief Open a PAIR1 socket.
+ */
+LONG __cdecl Exec_NngPair1Open(void)
+{
+    unsigned u = 0;
+    int rc;
+    if (!tb_expect_open_parens() || !tb_expect_close_parens()) return 0;
+    rc = nng_api_pair1_open(&u);
+    if (rc != NNG_OK) {
+        nng_tb_set_err(rc);
+        return 0;
+    }
+    return (LONG)u;
+}
+
+/**
  * @brief Open a REQ socket.
  * @return 0 if the socket is not opened.
  */

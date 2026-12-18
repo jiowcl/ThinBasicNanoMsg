@@ -13,6 +13,7 @@ int         nng_api_rep0_open(unsigned *sock);
 int         nng_api_req0_open(unsigned *sock);
 int         nng_api_pub0_open(unsigned *sock);
 int         nng_api_sub0_open(unsigned *sock);
+int         nng_api_pair1_open(unsigned *sock);
 int         nng_api_listen(unsigned sock, const char *addr, int flags);
 int         nng_api_dial(unsigned sock, const char *addr, int flags);
 int         nng_api_send(unsigned sock, const void *buf, size_t len, int flags);

@@ -78,6 +78,7 @@ LONG __cdecl Exec_NngSub0Open(void);
  * @return 0 if the socket is not subscribed to.
  */
 LONG __cdecl Exec_NngSub0Subscribe(void);
+LONG __cdecl Exec_NngPair1Open(void);
 
 /**
  * @brief Receive a message from a NNG socket.
@@ -146,6 +147,7 @@ static void tb_nng_register_symbols(void)
     tb_nng_reg("NngPub0Open", thinBasic_ReturnCodeLong, &Exec_NngPub0Open);
     tb_nng_reg("NngSub0Open", thinBasic_ReturnCodeLong, &Exec_NngSub0Open);
     tb_nng_reg("NngSubscribe", thinBasic_ReturnCodeLong, &Exec_NngSub0Subscribe);
+    tb_nng_reg("NngPair1Open", thinBasic_ReturnCodeLong, &Exec_NngPair1Open);
     tb_nng_reg("NngListen", thinBasic_ReturnCodeLong, &Exec_NngListen);
     tb_nng_reg("NngDial", thinBasic_ReturnCodeLong, &Exec_NngDial);
     tb_nng_reg("NngSendStr", thinBasic_ReturnCodeLong, &Exec_NngSendStr);

@@ -1,0 +1,75 @@
+'--------------------------------------------------------------------------------------------
+'  Copyright (c) Ji-Feng Tsai. All rights reserved.
+'  Code released under the MIT license.
+'--------------------------------------------------------------------------------------------
+
+' PAIR1 inproc ping-pong (SDK). Exits when done — no second process.
+' Prerequisite: copy SDK\C\bin\thinBasic_NNG.dll to C:\thinBasic\Lib\
+
+USES "CONSOLE"
+USES "NNG"
+
+#INCLUDE Once "SdkInitPath.inc"
+
+Global sockA As Long
+Global sockB As Long
+Global Rc As Long
+Global ok As Long
+Global lpszAddr As String
+Global lpszMsg As String
+
+If SdkNngInit() = 0 Then End
+
+lpszAddr = "inproc://nng-sdk-pair"
+ok = %TRUE
+
+sockA = NngPair1Open()
+sockB = NngPair1Open()
+If sockA <= 0 Or sockB <= 0 Then ok = %FALSE
+
+If ok Then
+  Rc = NngListen(sockA, lpszAddr, 0)
+  If Rc <> %NNG_OK Then ok = %FALSE
+End If
+If ok Then
+  Rc = NngDial(sockB, lpszAddr, 0)
+  If Rc <> %NNG_OK Then ok = %FALSE
+End If
+
+Sleep 50
+
+If ok Then
+  Rc = NngSendStr(sockA, "ping", 0)
+  If Rc <> %NNG_OK Then ok = %FALSE
+End If
+If ok Then
+  lpszMsg = NngRecvStr(sockB, 64, 0)
+  If Len(lpszMsg) = 0 Then
+    ok = %FALSE
+  Else
+    Printl("B received: " & lpszMsg)
+  End If
+End If
+
+If ok Then
+  Rc = NngSendStr(sockB, "pong", 0)
+  If Rc <> %NNG_OK Then ok = %FALSE
+End If
+If ok Then
+  lpszMsg = NngRecvStr(sockA, 64, 0)
+  If Len(lpszMsg) = 0 Then
+    ok = %FALSE
+  Else
+    Printl("A received: " & lpszMsg)
+  End If
+End If
+
+If ok Then
+  Printl("NNG SDK PAIR inproc OK")
+Else
+  Printl("NNG SDK PAIR inproc FAILED err=" & NngLastErr() & " " & NngStrerrorString(NngLastErr()))
+End If
+
+If sockA > 0 Then NngClose(sockA)
+If sockB > 0 Then NngClose(sockB)
+SdkNngShutdown()
