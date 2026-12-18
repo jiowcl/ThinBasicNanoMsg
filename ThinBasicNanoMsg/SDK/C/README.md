@@ -25,6 +25,8 @@ Examples (`examples\`, copy `bin\thinBasic_NanoMsg.dll` to `C:\thinBasic\Lib\`):
 | `NanoMsgSdkReqRepClient.tbasic` | REQ to `tcp://127.0.0.1:1700` (run server first) |
 | `NanoMsgSdkPubServer.tbasic` | PUB on `tcp://0.0.0.0:1700` |
 | `NanoMsgSdkSubClient.tbasic` | SUB + `NnSetsockoptStr` subscribe (run PubServer first) |
+| `NanoMsgSdkPushServer.tbasic` | PUSH on `tcp://0.0.0.0:1701` |
+| `NanoMsgSdkPullClient.tbasic` | PULL from `tcp://127.0.0.1:1701` (run PushServer first) |
 
 Run with `C:\thinBasic\thinBasicc.exe` and path to the `.tbasic` file.
 
