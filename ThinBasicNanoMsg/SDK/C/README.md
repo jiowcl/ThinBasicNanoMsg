@@ -23,6 +23,8 @@ Examples (`examples\`, copy `bin\thinBasic_NanoMsg.dll` to `C:\thinBasic\Lib\`):
 | `NanoMsgSdkPairInproc.tbasic` | PAIR inproc ping-pong (single process) |
 | `NanoMsgSdkReqRepServer.tbasic` | REP on `tcp://0.0.0.0:1700` |
 | `NanoMsgSdkReqRepClient.tbasic` | REQ to `tcp://127.0.0.1:1700` (run server first) |
+| `NanoMsgSdkPubServer.tbasic` | PUB on `tcp://0.0.0.0:1700` |
+| `NanoMsgSdkSubClient.tbasic` | SUB + `NnSetsockoptStr` subscribe (run PubServer first) |
 
 Run with `C:\thinBasic\thinBasicc.exe` and path to the `.tbasic` file.
 

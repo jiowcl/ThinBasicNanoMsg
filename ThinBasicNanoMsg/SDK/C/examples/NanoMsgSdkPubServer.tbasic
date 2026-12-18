@@ -1,0 +1,51 @@
+'--------------------------------------------------------------------------------------------
+'  Copyright (c) Ji-Feng Tsai. All rights reserved.
+'  Code released under the MIT license.
+'--------------------------------------------------------------------------------------------
+
+' PUB server (SDK). Copy thinBasic_NanoMsg.dll to C:\thinBasic\Lib\
+' Run before NanoMsgSdkSubClient.tbasic
+
+USES "CONSOLE"
+USES "NanoMsg"
+
+#INCLUDE Once "SdkInitPath.inc"
+
+Global sock As Long
+Global Rc As Long
+Global lTotal As Long
+Global lpszAddr As String
+Global lpszMsg As String
+
+If SdkNanoMsgInit() = 0 Then End
+
+lpszAddr = "tcp://0.0.0.0:1700"
+sock = NnSocket(%AF_SP, %NN_PUB)
+If sock < 0 Then
+  Printl("NnSocket PUB failed errno=" & NnErrno())
+  SdkNanoMsgShutdown()
+  End
+End If
+
+Rc = NnBind(sock, lpszAddr)
+If Rc < 0 Then
+  Printl("NnBind failed: " & NnStrerrorString(NnErrno()))
+  NnClose(sock)
+  SdkNanoMsgShutdown()
+  End
+End If
+
+Printl("PUB listening: " & lpszAddr)
+lTotal = 0
+
+While %TRUE
+  lTotal = lTotal + 1
+  lpszMsg = "quotes#tick"
+  Rc = NnSendStr(sock, lpszMsg, 0)
+  If Rc < 0 Then
+    Printl("NnSendStr failed: " & NnStrerrorString(NnErrno()))
+  Else
+    Printl("Published: " & lpszMsg)
+  End If
+  Sleep 500
+Wend
